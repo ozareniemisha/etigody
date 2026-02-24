@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Фотограф с психологическим подходом</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#F5F5F0',
+            textmain: '#1A1A1A',
+            accent: '#556B2F',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'system', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F5F0;
+      color: #1A1A1A;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif !important;
+    }
+
+    .nav-link {
+      font-family: 'Cormorant Garamond', serif !important;
+    }
+
+    .site-header,
+    .site-header * {
+      font-family: 'Cormorant Garamond', serif !important;
+    }
+
+    .step-card {
+      background-color: #F5F5F0;
+    }
+
+    .step-title {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 600;
+    }
+
+    .step-number {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+      color: #556B2F;
+    }
+
+    .about-tagline {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-size: 0.75rem;
+      color: #556B2F;
+      opacity: 0.9;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(6px);
+      transition: opacity 700ms ease, transform 700ms ease, filter 700ms ease;
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans bg-background text-textmain">
+  <!-- Навигация -->
+  <header class="site-header fixed top-0 inset-x-0 z-50 bg-background/90 backdrop-blur border-b border-neutral-200">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="logo text-lg font-semibold tracking-tight font-['Cormorant_Garamond']">
+        Фотограф & Психолог
+      </div>
+      <div class="hidden sm:flex items-center gap-6 text-sm font-medium">
+        <a
+          href="#home"
+          class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide hover:text-accent transition-colors"
+        >
+          Главная
+        </a>
+        <a
+          href="portfolio.html"
+          class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide hover:text-accent transition-colors"
+        >
+          Портфолио
+        </a>
+        <a
+          href="#booking"
+          class="nav-link font-['Cormorant_Garamond'] px-3 py-1.5 rounded-full bg-accent text-white hover:bg-accent/90 transition-colors"
+        >
+          Записаться
+        </a>
+      </div>
+      <!-- Мобильное меню (простая версия) -->
+      <div class="sm:hidden">
+        <details class="relative">
+          <summary class="list-none cursor-pointer px-2 py-1 rounded-full border border-neutral-300 text-xs flex items-center gap-1">
+            Меню
+            <span class="inline-block rotate-90 text-xs">&gt;</span>
+          </summary>
+          <div class="absolute right-0 mt-2 w-40 rounded-xl bg-background shadow-lg border border-neutral-200 py-2 text-sm">
+            <a
+              href="#home"
+              class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide block px-3 py-1.5 hover:bg-neutral-100"
+            >
+              Главная
+            </a>
+            <a
+              href="portfolio.html"
+              class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide block px-3 py-1.5 hover:bg-neutral-100"
+            >
+              Портфолио
+            </a>
+            <a
+              href="#booking"
+              class="nav-link font-['Cormorant_Garamond'] block px-3 py-1.5 hover:bg-neutral-100 text-accent font-semibold"
+            >
+              Записаться
+            </a>
+          </div>
+        </details>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-24 sm:pt-28">
+    <!-- Hero -->
+    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <p class="uppercase tracking-[0.25em] text-xs text-neutral-500">Фотография с эмпатией</p>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+            Живые портреты в неоклассическом стиле.
+          </h1>
+          <p class="text-sm sm:text-base text-neutral-700 max-w-xl">
+            Я выпускник психфака НИУ ВШЭ. Использую эмпатию и психологическое понимание, чтобы создавать глубокие портреты с настоящими эмоциями и индивидуальной передачей внутреннего состояния. Съёмка строится на доверии и отсутствии давления — чтобы вы увидели себя живым(-ой) и непринуждённым(-ой).
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#booking" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-colors">
+              Записаться на съёмку
+            </a>
+            <a href="#portfolio" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-neutral-300 text-sm font-medium hover:border-accent hover:text-accent transition-colors">
+              Смотреть портфолио
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-neutral-600">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              Индивидуальные портреты
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              Эмпатия & психология
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              Живые эмоции, стиль неоклассика
+            </span>
+          </div>
+        </div>
+        <div class="relative w-full h-72 sm:h-96 md:h-full">
+          <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-accent/15 via-transparent to-neutral-200"></div>
+          <img
+            src="images/hero.jpg"
+            alt="Портретная фотография в мягком свете"
+            loading="lazy"
+            class="relative w-full h-full object-cover rounded-3xl shadow-xl"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Об авторе -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-[1.1fr_minmax(0,1.2fr)] gap-10 items-start">
+        <div class="space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-semibold">Обо мне</h2>
+          <p class="about-tagline">
+            РЕАЛЬНЫЕ ЛЮДИ, БЕЗ МОДЕЛЬНОГО ОПЫТА
+          </p>
+          <p class="text-sm sm:text-base text-neutral-700">
+            Я&nbsp;— выпускник психфака НИУ ВШЭ. Использую эмпатию, чтобы в портрете раскрывать настоящие, глубокие состояния человека. Для меня важно не просто показать внешность, а зафиксировать мгновение жизни и эмоциональный отклик.
+          </p>
+          <p class="text-sm sm:text-base text-neutral-700">
+            Работаю с плёночной и винтажной оптикой на Panasonic S1 и Fujifilm XT-1: объекты съемки получают мягкую киношную картинку, где нет места излишней постановочности. Основные направления — неоклассика, эстетика света, подчеркивание индивидуальности и живые эмоции без шаблонов.
+          </p>
+          <p class="text-sm sm:text-base text-neutral-700">
+            Мой стиль — диалог, внимание к деталям и комфорт клиента. На съёмке вы не&nbsp;должны играть роль: лишь быть собой и доверять процессу. Вместе мы создаём портреты, в которых можно узнать себя настоящего.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <figure class="sm:col-span-2 overflow-hidden rounded-lg bg-neutral-200 shadow-md">
+            <img
+              src="images/ya.jpg"
+              alt="Портрет фотографа"
+              loading="lazy"
+              class="w-full h-64 sm:h-72 object-cover"
+            />
+          </figure>
+          <div class="p-4 rounded-2xl border border-neutral-200 bg-white/60">
+            <p class="text-xs uppercase text-neutral-500 tracking-[0.2em] mb-2">подход</p>
+            <p class="text-sm font-medium mb-2">Эмпатия и индивидуальный взгляд</p>
+            <p class="text-xs text-neutral-600">
+              Использую психологические техники, чтобы съёмка была не стрессом, а поддержкой. Всегда внимательно к вашему эмоциональному состоянию: не ставлю в неудобные позы, работаю бережно.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl border border-neutral-200 bg-white/60">
+            <p class="text-xs uppercase text-neutral-500 tracking-[0.2em] mb-2">техника</p>
+            <p class="text-sm font-medium mb-2">Винтажная оптика и киношная эстетика</p>
+            <p class="text-xs text-neutral-600">
+              Для съёмки использую Panasonic S1 и Fujifilm XT-1 с ручными и плёночными объективами. Это даёт мягкий рисунок, характер и атмосферу старого кино, сохраняя нюансы света и цвета.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl border border-neutral-200 bg-white/60 sm:col-span-2">
+            <p class="text-xs uppercase text-neutral-500 tracking-[0.2em] mb-2">стиль</p>
+            <p class="text-sm font-medium mb-2">Неоклассика и живые эмоции</p>
+            <p class="text-xs text-neutral-600">
+              Снимаю без надуманных образов и излишнего редактирования. В фокусе — личность, атмосфера момента и индивидуальный свет. Подчеркиваю естественную красоту через неоклассический стиль и настоящий эмоциональный контакт.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Этапы подготовки к съёмке -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col gap-6 sm:gap-8">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-semibold mb-3">Как проходит подготовка к съёмке</h2>
+          <p class="text-sm sm:text-base text-neutral-700">
+            Вся работа строится максимально спокойно и бережно. Подготовка — это уже часть вашего портрета: обсуждаем ваши пожелания, снимаем тревогу, вместе ищем гармонию и ваш стиль.
+          </p>
+        </div>
+
+        <ol class="space-y-4 sm:space-y-5">
+          <!-- Шаг 1 -->
+          <li class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <div class="shrink-0">
+              <div class="step-number text-5xl sm:text-6xl font-light leading-none tracking-tight tabular-nums">
+                01
+              </div>
+            </div>
+            <div class="step-card flex-1 rounded-2xl p-4 sm:p-5">
+              <h3 class="step-title text-sm sm:text-base">Онлайн-знакомство и формулировка запроса</h3>
+              <p class="mt-2 text-xs sm:text-sm text-neutral-700">
+                На переписке или звонке вы рассказываете, зачем вам портрет. Я помогаю сформулировать ожидания, объясняю как строится съёмка, чтобы вы чувствовали себя уверенно и спокойно. Всё — в вашем темпе.
+              </p>
+            </div>
+          </li>
+          <!-- Шаг 2 -->
+          <li class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <div class="shrink-0">
+              <div class="step-number text-5xl sm:text-6xl font-light leading-none tracking-tight tabular-nums">
+                02
+              </div>
+            </div>
+            <div class="step-card flex-1 rounded-2xl p-4 sm:p-5">
+              <h3 class="step-title text-sm sm:text-base">Выбор образа и локации</h3>
+              <p class="mt-2 text-xs sm:text-sm text-neutral-700">
+                Совместно выбираем пространство (студия/улица) и стиль одежды, который подчеркнёт вашу индивидуальность.
+                Подскажу, как подготовиться и какие детали взять с собой.
+              </p>
+            </div>
+          </li>
+          <!-- Шаг 3 -->
+          <li class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <div class="shrink-0">
+              <div class="step-number text-5xl sm:text-6xl font-light leading-none tracking-tight tabular-nums">
+                03
+              </div>
+            </div>
+            <div class="step-card flex-1 rounded-2xl p-4 sm:p-5">
+              <h3 class="step-title text-sm sm:text-base">Съёмка — процесс для двоих</h3>
+              <p class="mt-2 text-xs sm:text-sm text-neutral-700">
+                Я создаю атмосферу, где можно расслабиться и быть собой. Не жду шаблонных “правильных” поз — снимаю живые реакции,
+                даю простые подсказки, чтобы вы чувствовали себя непринуждённо. Всё направлено на то, чтобы поймать настоящий момент.
+              </p>
+            </div>
+          </li>
+          <!-- Шаг 4 -->
+          <li class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <div class="shrink-0">
+              <div class="step-number text-5xl sm:text-6xl font-light leading-none tracking-tight tabular-nums">
+                04
+              </div>
+            </div>
+            <div class="step-card flex-1 rounded-2xl p-4 sm:p-5">
+              <h3 class="step-title text-sm sm:text-base">Отбор и передача снимков</h3>
+              <p class="mt-2 text-xs sm:text-sm text-neutral-700">
+                Выбираю лучшие кадры, ориентируясь на эстетику и ваше состояние. Итог получите в красивой онлайн‑галерее и сможете
+                выбрать фото для печати или соцсетей.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section id="portfolio" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold mb-2">Портфолио</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Карточка 1 -->
+        <figure class="overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Портрет в студии"
+            loading="lazy"
+            class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </figure>
+
+        <!-- Карточка 2 -->
+        <figure class="overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.pexels.com/photos/709188/pexels-photo-709188.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Портрет на природе"
+            loading="lazy"
+            class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </figure>
+
+        <!-- Карточка 3 -->
+        <figure class="overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Городской портрет"
+            loading="lazy"
+            class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </figure>
+
+        <!-- Карточка 4 -->
+        <figure class="overflow-hidden rounded-2xl bg-neutral-200 sm:col-span-2 lg:col-span-1">
+          <img
+            src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Портрет в движении"
+            loading="lazy"
+            class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </figure>
+
+        <!-- Карточка 5 -->
+        <figure class="overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.pexels.com/photos/4587660/pexels-photo-4587660.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Чёрно-белый портрет"
+            loading="lazy"
+            class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </figure>
+
+        <!-- Карточка 6 -->
+        <figure class="overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.pexels.com/photos/977567/pexels-photo-977567.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Портрет в интерьере"
+            loading="lazy"
+            class="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Записаться -->
+    <section id="booking" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+        <div class="space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-semibold mb-2">Записаться на съёмку</h2>
+          <p class="text-sm sm:text-base text-neutral-700">
+            Расскажите немного о себе и зачем вам фотографии — я предложу формат, пространство и примерную дату. Вместе создадим кадры, в которых вы увидите свою индивидуальность и эмоции.
+          </p>
+          <div class="text-sm text-neutral-700 space-y-1.5">
+            <p><span class="font-medium">Формат связи:</span> Telegram, почта или любая удобная вам площадка.</p>
+            <p><span class="font-medium">Город:</span> (укажите ваш город, можно оставить placeholder)</p>
+          </div>
+          <div class="text-xs text-neutral-500">
+            Нажимая «Отправить», вы соглашаетесь на обработку своих персональных данных.
+          </div>
+        </div>
+
+        <form class="space-y-4 bg-white/70 border border-neutral-200 rounded-2xl p-5 sm:p-6">
+          <div class="space-y-1.5">
+            <label for="name" class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-600">
+              Имя
+            </label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Как к вам обращаться"
+              class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/60 focus:border-accent/70"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="contact" class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-600">
+              Контакт
+            </label>
+            <input
+              id="contact"
+              type="text"
+              placeholder="@telegram или e‑mail"
+              class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/60 focus:border-accent/70"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="message" class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-600">
+              Ваш запрос
+            </label>
+            <textarea
+              id="message"
+              rows="4"
+              placeholder="Опишите ваше ожидание от съёмки, предпочтения по стилю и то, что для вас важно почувствовать в кадре."
+              class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/60 focus:border-accent/70"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-colors"
+          >
+            Отправить запрос
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Избранные работы -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
+    <div class="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-semibold mb-2">Избранные работы</h2>
+        <p class="text-sm sm:text-base text-neutral-700 max-w-2xl">
+          Небольшая подборка кадров — портрет, природа и ч/б настроение.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      <figure class="reveal overflow-hidden rounded-2xl bg-neutral-200">
+        <img
+          src="images/portrait.jpg"
+          alt="Портрет"
+          loading="lazy"
+          class="w-full h-80 sm:h-96 object-cover transition-opacity duration-300 hover:opacity-90"
+        />
+      </figure>
+      <figure class="reveal overflow-hidden rounded-2xl bg-neutral-200">
+        <img
+          src="images/nature.jpg"
+          alt="Природа"
+          loading="lazy"
+          class="w-full h-80 sm:h-96 object-cover transition-opacity duration-300 hover:opacity-90"
+        />
+      </figure>
+      <figure class="reveal overflow-hidden rounded-2xl bg-neutral-200">
+        <img
+          src="images/w_b_portrait.jpg"
+          alt="Чёрно-белый портрет"
+          loading="lazy"
+          class="w-full h-80 sm:h-96 object-cover transition-opacity duration-300 hover:opacity-90"
+        />
+      </figure>
+    </div>
+
+    <div class="mt-6 sm:mt-8 flex justify-center">
+      <a
+        href="portfolio.html"
+        class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-neutral-300 text-sm font-medium hover:border-accent hover:text-accent transition-colors"
+      >
+        Смотреть всё портфолио
+      </a>
+    </div>
+  </section>
+
+  <footer class="border-t border-neutral-200 py-4 text-xs text-neutral-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© <!-- Год --> 2026 · Фотограф с психологическим подходом</p>
+      <p>Сайт на HTML &amp; Tailwind CSS</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const els = Array.from(document.querySelectorAll('.reveal'));
+      if (!els.length) return;
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+      );
+
+      els.forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
