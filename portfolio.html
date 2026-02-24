@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Портфолио — Фотограф с психологическим подходом</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#F5F5F0',
+            textmain: '#1A1A1A',
+            accent: '#556B2F',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'system', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F5F0;
+      color: #1A1A1A;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif !important;
+    }
+
+    .nav-link {
+      font-family: 'Cormorant Garamond', serif !important;
+    }
+
+    .site-header,
+    .site-header * {
+      font-family: 'Cormorant Garamond', serif !important;
+    }
+  </style>
+</head>
+<body class="font-sans bg-background text-textmain">
+  <!-- Навигация -->
+  <header class="site-header fixed top-0 inset-x-0 z-50 bg-background/90 backdrop-blur border-b border-neutral-200">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a
+        href="index.html#home"
+        class="logo text-lg font-semibold tracking-tight font-['Cormorant_Garamond']"
+      >
+        Фотограф & Психолог
+      </a>
+      <div class="hidden sm:flex items-center gap-6 text-sm font-medium">
+        <a
+          href="index.html#home"
+          class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide hover:text-accent transition-colors"
+        >
+          Главная
+        </a>
+        <span
+          class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide text-accent"
+        >
+          Портфолио
+        </span>
+        <a
+          href="index.html#booking"
+          class="nav-link font-['Cormorant_Garamond'] px-3 py-1.5 rounded-full bg-accent text-white hover:bg-accent/90 transition-colors"
+        >
+          Записаться
+        </a>
+      </div>
+      <!-- Мобильное меню -->
+      <div class="sm:hidden">
+        <details class="relative">
+          <summary class="list-none cursor-pointer px-2 py-1 rounded-full border border-neutral-300 text-xs flex items-center gap-1">
+            Меню
+            <span class="inline-block rotate-90 text-xs">&gt;</span>
+          </summary>
+          <div class="absolute right-0 mt-2 w-40 rounded-xl bg-background shadow-lg border border-neutral-200 py-2 text-sm">
+            <a
+              href="index.html#home"
+              class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide block px-3 py-1.5 hover:bg-neutral-100"
+            >
+              Главная
+            </a>
+            <span
+              class="nav-link font-['Cormorant_Garamond'] font-light tracking-wide block px-3 py-1.5 text-accent font-semibold"
+            >
+              Портфолио
+            </span>
+            <a
+              href="index.html#booking"
+              class="nav-link font-['Cormorant_Garamond'] block px-3 py-1.5 hover:bg-neutral-100"
+            >
+              Записаться
+            </a>
+          </div>
+        </details>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-24 sm:pt-28">
+    <!-- Заголовок страницы -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col gap-4 sm:gap-5">
+        <div class="space-y-2">
+          <p class="uppercase tracking-[0.25em] text-xs text-neutral-500">портфолио</p>
+          <h1 class="text-3xl sm:text-4xl font-semibold">Категории съёмок</h1>
+          <p class="text-sm sm:text-base text-neutral-700 max-w-2xl">
+            Три направления, в которых я работаю чаще всего: индивидуальные портреты, съёмка событий и визуальные эксперименты.
+            Каждая категория — это свой темп, настроение и способ рассказать историю через свет и композицию.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сетка категорий -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Портреты -->
+        <article class="group relative overflow-hidden rounded-3xl bg-neutral-200 min-h-[260px] sm:min-h-[280px] lg:min-h-[320px] flex items-end">
+          <img
+            src="images/portrait.jpg"
+            alt="Портретная съёмка"
+            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
+          <div class="relative p-5 sm:p-6 flex flex-col gap-2 text-white">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[11px] uppercase tracking-[0.18em] backdrop-blur">
+              портреты
+            </span>
+            <h2 class="text-lg sm:text-xl font-semibold">Портреты</h2>
+            <p class="text-xs sm:text-sm text-neutral-100 max-w-xs">
+              Индивидуальные съёмки в мягком свете: неоклассика, внимание к деталям и бережный диалог вместо позирования.
+            </p>
+          </div>
+        </article>
+
+        <!-- Природа -->
+        <article class="group relative overflow-hidden rounded-3xl bg-neutral-200 min-h-[260px] sm:min-h-[280px] lg:min-h-[320px] flex items-end">
+          <img
+            src="images/nature.jpg"
+            alt="Фотографии природы"
+            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
+          <div class="relative p-5 sm:p-6 flex flex-col gap-2 text-white">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[11px] uppercase tracking-[0.18em] backdrop-blur">
+              природа
+            </span>
+            <h2 class="text-lg sm:text-xl font-semibold">Природа</h2>
+            <p class="text-xs sm:text-sm text-neutral-100 max-w-xs">
+              Пейзажи, детали природы и атмосферные снимки на открытом воздухе — волшебство естественного освещения.
+            </p>
+          </div>
+        </article>
+
+        <!-- Эксперименты -->
+        <article class="group relative overflow-hidden rounded-3xl bg-neutral-200 min-h-[260px] sm:min-h-[280px] lg:min-h-[320px] flex items-end sm:col-span-2 lg:col-span-1">
+          <img
+            src="images/experiment.jpg"
+            alt="Экспериментальная съёмка"
+            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
+          <div class="relative p-5 sm:p-6 flex flex-col gap-2 text-white">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[11px] uppercase tracking-[0.18em] backdrop-blur">
+              эксперименты
+            </span>
+            <h2 class="text-lg sm:text-xl font-semibold">Эксперименты</h2>
+            <p class="text-xs sm:text-sm text-neutral-100 max-w-xs">
+              Световые схемы, плёнка, нестандартные ракурсы и образы. Формат для тех, кто хочет выйти за пределы привычного восприятия себя.
+            </p>
+          </div>
+        </article>
+
+        <!-- События -->
+        <article class="group relative overflow-hidden rounded-3xl bg-neutral-200 min-h-[260px] sm:min-h-[280px] lg:min-h-[320px] flex items-end">
+          <img
+            src="images/events.jpg"
+            alt="Фотографии с событий"
+            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
+          <div class="relative p-5 sm:p-6 flex flex-col gap-2 text-white">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[11px] uppercase tracking-[0.18em] backdrop-blur">
+              события
+            </span>
+            <h2 class="text-lg sm:text-xl font-semibold">События</h2>
+            <p class="text-xs sm:text-sm text-neutral-100 max-w-xs">
+              Небольшие мероприятия, встречи, камерные форматы — фиксирую живые взаимодействия и атмосферу без навязчивого присутствия.
+            </p>
+          </div>
+        </article>
+
+        <!-- Ч/Б портрет -->
+        <article class="group relative overflow-hidden rounded-3xl bg-neutral-200 min-h-[260px] sm:min-h-[280px] lg:min-h-[320px] flex items-end">
+          <img
+            src="images/w_b_portrait.jpg"
+            alt="Чёрно-белый портрет"
+            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
+          <div class="relative p-5 sm:p-6 flex flex-col gap-2 text-white">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[11px] uppercase tracking-[0.18em] backdrop-blur">
+              ч/б портрет
+            </span>
+            <h2 class="text-lg sm:text-xl font-semibold">Ч/Б портрет</h2>
+            <p class="text-xs sm:text-sm text-neutral-100 max-w-xs">
+              Классика и глубина настроения через чёрно-белую фотографию — эмоции, подчеркнутые светотенью.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 py-4 text-xs text-neutral-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 · Фотограф с психологическим подходом</p>
+      <p>Сайт на HTML &amp; Tailwind CSS</p>
+    </div>
+  </footer>
+</body>
+</html>
